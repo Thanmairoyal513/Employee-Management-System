@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Employee Management System</title>
+<style>
+body{font-family:Arial; background:#f4f4f4; padding:20px}
+h1{color:#333}
+.card{background:white; padding:20px; border-radius:10px; max-width:600px}
+input{padding:10px; margin:5px; width:90%}
+button{padding:10px 20px; background:green; color:white; border:none; cursor:pointer}
+table{width:100%; margin-top:20px; border-collapse:collapse}
+td,th{border:1px solid #ddd; padding:10px}
+a{color:red; text-decoration:none}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Employee Management System</h1>
+<form action="/add" method="POST">
+<input type="text" name="name" placeholder="Employee Name" required><br>
+<input type="text" name="role" placeholder="Role" required><br>
+<input type="number" name="salary" placeholder="Salary" required><br>
+<button type="submit">Add Employee</button>
+</form>
+<table>
+<tr><th>ID</th><th>Name</th><th>Role</th><th>Salary</th><th>Action</th></tr>
+{% for emp in employees %}
+<tr><td>{{ emp.id }}</td><td>{{ emp.name }}</td><td>{{ emp.role }}</td><td>{{ emp.salary }}</td><td><a href="/delete/{{ emp.id }}">Delete</a></td></tr>
+{% endfor %}
+</table>
+</div>
+</body>
+</html>
